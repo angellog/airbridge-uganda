@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Qatar Airways inspired color palette */
+    --background: 0 0% 98%;
+    --foreground: 345 45% 15%;
+
+    /* URA Uganda color palette */
+    --ura-blue: 210 100% 20%;  /* #003366 */
+    --ura-navy: 211 67% 17%;   /* #1a365d */
+    --ura-gold: 51 100% 50%;   /* #FFD700 */
+    
+    /* Reddit voting colors */
+    --reddit-orange: 16 100% 50%;  /* #FF4500 */
+    --reddit-blue: 221 86% 72%;    /* #7193FF */
+
+    --card: 0 0% 100%;
+    --card-foreground: 345 45% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 345 45% 15%;
+
+    --primary: 345 65% 28%;  /* Qatar burgundy/maroon */
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 345 50% 20%;  /* Deeper burgundy */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 30 15% 92%;
+    --muted-foreground: 345 20% 40%;
+
+    --accent: 42 95% 60%;  /* Qatar gold */
+    --accent-foreground: 345 45% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 345 65% 28%;
+
+    --radius: 0.5rem;
+    
+    /* Qatar Airways inspired gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(345 65% 28%), hsl(345 55% 38%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(30 25% 96%));
+    --gradient-gold: linear-gradient(135deg, hsl(42 95% 60%), hsl(38 90% 55%));
+    --shadow-lift: 0 12px 48px -12px hsl(345 65% 28% / 0.25);
+    --shadow-glow: 0 0 40px hsl(42 95% 60% / 0.2);
+    --shadow-elegant: 0 8px 32px -8px hsl(345 40% 20% / 0.15);
+    --transition-smooth: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 345 65% 28%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 42 95% 60%;
+    --sidebar-primary-foreground: 345 45% 15%;
+    --sidebar-accent: 345 55% 35%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 345 50% 35%;
+    --sidebar-ring: 42 95% 60%;
+  }
+
+  .dark {
+    /* Qatar Airways dark theme */
+    --background: 345 40% 8%;
+    --foreground: 0 0% 98%;
+
+    /* URA Uganda dark mode */
+    --ura-blue: 210 80% 30%;
+    --ura-navy: 211 67% 17%;
+    --ura-gold: 51 100% 50%;
+    
+    /* Reddit voting colors (same in dark) */
+    --reddit-orange: 16 100% 50%;
+    --reddit-blue: 221 86% 72%;
+
+    --card: 345 35% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 345 35% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 42 95% 60%;  /* Gold primary in dark mode */
+    --primary-foreground: 345 45% 15%;
+
+    --secondary: 345 50% 20%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 345 30% 18%;
+    --muted-foreground: 30 10% 70%;
+
+    --accent: 42 90% 55%;
+    --accent-foreground: 345 40% 10%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 345 25% 25%;
+    --input: 345 25% 25%;
+    --ring: 42 95% 60%;
+    
+    --sidebar-background: 345 45% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 42 95% 60%;
+    --sidebar-primary-foreground: 345 45% 15%;
+    --sidebar-accent: 345 40% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 345 30% 20%;
+    --sidebar-ring: 42 95% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-montserrat;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+}
