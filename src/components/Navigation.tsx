@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Plane, Menu, X, LogOut, User, Shield } from "lucide-react";
+import { Plane, Menu, X, LogOut, User, Shield, LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
-import { useAdmin } from "@/hooks/useAdmin";
+import { useUserRole } from "@/hooks/useUserRole";
 import { AuthModal } from "./auth/AuthModal";
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
@@ -11,8 +11,12 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const { user, signOut } = useAuth();
-  const { isAdmin } = useAdmin();
+  const { data: role } = useUserRole();
   const location = useLocation();
+
+  const isAdmin = role === "admin";
+  const isModerator = role === "moderator";
+  const showDashboard = isAdmin || isModerator;
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -54,12 +58,12 @@ const Navigation = () => {
 
             {user ? (
               <div className="flex items-center gap-2">
-                {isAdmin && (
+                {showDashboard && (
                   <Button variant="ghost" size="sm" asChild
                     className="gap-2 text-[hsl(var(--ura-gold))] hover:text-[hsl(var(--ura-gold))] hover:bg-primary/20">
                     <Link to="/admin">
-                      <Shield className="h-4 w-4" />
-                      <span className="hidden lg:inline">Admin</span>
+                      {isAdmin ? <Shield className="h-4 w-4" /> : <LayoutDashboard className="h-4 w-4" />}
+                      <span className="hidden lg:inline">{isAdmin ? "Admin" : "Dashboard"}</span>
                     </Link>
                   </Button>
                 )}
@@ -105,16 +109,17 @@ const Navigation = () => {
               {user ? (
                 <div className="mt-3 space-y-2">
                   <div className="px-2 py-2 text-sm text-primary-foreground/80">{user.email}</div>
-                  {isAdmin && (
+                  {showDashboard && (
                     <Button variant="outline" className="w-full border-[hsl(var(--ura-gold))] text-[hsl(var(--ura-gold))] hover:bg-[hsl(var(--ura-gold))] hover:text-primary-foreground" asChild>
                       <Link to="/admin" onClick={() => setIsOpen(false)}>
-                        <Shield className="h-4 w-4 mr-2" />Admin Panel
+                        {isAdmin ? <Shield className="h-4 w-4 mr-2" /> : <LayoutDashboard className="h-4 w-4 mr-2" />}
+                        {isAdmin ? "Admin Panel" : "Dashboard"}
                       </Link>
                     </Button>
                   )}
                   <Button variant="outline" className="w-full border-accent text-accent hover:bg-accent hover:text-accent-foreground"
                     onClick={() => signOut()}>
-                    <LogOut className="h-4 w-4 mr-2" />Sign Out
+                    <LogOut className="h-4 h-4 mr-2" />Sign Out
                   </Button>
                 </div>
               ) : (

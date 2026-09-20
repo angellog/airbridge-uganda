@@ -1,6 +1,7 @@
 import ContactForm from "@/components/ContactForm";
 import { Phone, MapPin, Clock, MessageCircle } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { CustomerQuotes } from "@/components/admin/CustomerQuotes";
 
 const Contact = () => {
   const contactMethods = [
@@ -97,6 +98,9 @@ const Contact = () => {
 
       <section className="pb-20">
         <ContactForm />
+        <div className="container px-4 mx-auto mt-8">
+          <CustomerQuotes />
+        </div>
       </section>
 
       <section className="py-16 bg-muted/50">

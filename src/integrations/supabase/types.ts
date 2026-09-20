@@ -17,6 +17,7 @@ export type Database = {
       agent_inquiries: {
         Row: {
           agent_id: string
+          assigned_to: string | null
           cargo_type: string | null
           created_at: string | null
           destination: string | null
@@ -26,12 +27,14 @@ export type Database = {
           name: string
           origin: string | null
           phone: string
+          quoted_price: number | null
           status: string | null
           user_id: string | null
           weight_kg: number | null
         }
         Insert: {
           agent_id: string
+          assigned_to?: string | null
           cargo_type?: string | null
           created_at?: string | null
           destination?: string | null
@@ -41,12 +44,14 @@ export type Database = {
           name: string
           origin?: string | null
           phone: string
+          quoted_price?: number | null
           status?: string | null
           user_id?: string | null
           weight_kg?: number | null
         }
         Update: {
           agent_id?: string
+          assigned_to?: string | null
           cargo_type?: string | null
           created_at?: string | null
           destination?: string | null
@@ -56,6 +61,7 @@ export type Database = {
           name?: string
           origin?: string | null
           phone?: string
+          quoted_price?: number | null
           status?: string | null
           user_id?: string | null
           weight_kg?: number | null
@@ -136,6 +142,7 @@ export type Database = {
       }
       ai_consultant_leads: {
         Row: {
+          assigned_to: string | null
           cargo_type: string | null
           conversation_summary: string | null
           created_at: string | null
@@ -143,12 +150,14 @@ export type Database = {
           id: string
           name: string
           phone: string
+          quoted_price: number | null
           route: string | null
           status: string | null
           updated_at: string | null
           urgency: string | null
         }
         Insert: {
+          assigned_to?: string | null
           cargo_type?: string | null
           conversation_summary?: string | null
           created_at?: string | null
@@ -156,12 +165,14 @@ export type Database = {
           id?: string
           name: string
           phone: string
+          quoted_price?: number | null
           route?: string | null
           status?: string | null
           updated_at?: string | null
           urgency?: string | null
         }
         Update: {
+          assigned_to?: string | null
           cargo_type?: string | null
           conversation_summary?: string | null
           created_at?: string | null
@@ -169,6 +180,7 @@ export type Database = {
           id?: string
           name?: string
           phone?: string
+          quoted_price?: number | null
           route?: string | null
           status?: string | null
           updated_at?: string | null
@@ -271,6 +283,7 @@ export type Database = {
       }
       package_offers: {
         Row: {
+          assigned_to: string | null
           created_at: string | null
           email: string
           flight_date: string
@@ -279,12 +292,14 @@ export type Database = {
           name: string
           packages: Json
           phone: string
+          sold_price: number | null
           status: string | null
           total_packages: number
           total_price: number
           updated_at: string | null
         }
         Insert: {
+          assigned_to?: string | null
           created_at?: string | null
           email: string
           flight_date: string
@@ -293,12 +308,14 @@ export type Database = {
           name: string
           packages: Json
           phone: string
+          sold_price?: number | null
           status?: string | null
           total_packages: number
           total_price: number
           updated_at?: string | null
         }
         Update: {
+          assigned_to?: string | null
           created_at?: string | null
           email?: string
           flight_date?: string
@@ -307,6 +324,7 @@ export type Database = {
           name?: string
           packages?: Json
           phone?: string
+          sold_price?: number | null
           status?: string | null
           total_packages?: number
           total_price?: number
@@ -351,48 +369,133 @@ export type Database = {
       }
       quote_requests: {
         Row: {
+          assigned_to: string | null
           cargo_type: string | null
           created_at: string | null
+          currency: string
           destination: string | null
           email: string
+          final_price: number | null
           id: string
           message: string | null
           name: string
           origin: string | null
           phone: string | null
+          quoted_price: number | null
           service_type: string | null
           status: string | null
           weight_kg: number | null
         }
         Insert: {
+          assigned_to?: string | null
           cargo_type?: string | null
           created_at?: string | null
+          currency?: string
           destination?: string | null
           email: string
+          final_price?: number | null
           id?: string
           message?: string | null
           name: string
           origin?: string | null
           phone?: string | null
+          quoted_price?: number | null
           service_type?: string | null
           status?: string | null
           weight_kg?: number | null
         }
         Update: {
+          assigned_to?: string | null
           cargo_type?: string | null
           created_at?: string | null
+          currency?: string
           destination?: string | null
           email?: string
+          final_price?: number | null
           id?: string
           message?: string | null
           name?: string
           origin?: string | null
           phone?: string | null
+          quoted_price?: number | null
           service_type?: string | null
           status?: string | null
           weight_kg?: number | null
         }
         Relationships: []
+      }
+      lead_notes: {
+        Row: {
+          author_id: string | null
+          created_at: string
+          id: string
+          lead_id: string
+          lead_type: string
+          note: string
+        }
+        Insert: {
+          author_id?: string | null
+          created_at?: string
+          id?: string
+          lead_id: string
+          lead_type: string
+          note: string
+        }
+        Update: {
+          author_id?: string | null
+          created_at?: string
+          id?: string
+          lead_id?: string
+          lead_type?: string
+          note?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_notes_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "auth.users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_status_history: {
+        Row: {
+          changed_by: string | null
+          created_at: string
+          id: string
+          lead_id: string
+          lead_type: string
+          new_status: string
+          old_status: string | null
+        }
+        Insert: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          lead_id: string
+          lead_type: string
+          new_status: string
+          old_status?: string | null
+        }
+        Update: {
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          lead_id?: string
+          lead_type?: string
+          new_status?: string
+          old_status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_status_history_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "auth.users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
